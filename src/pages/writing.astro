@@ -1,24 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WritingSection from '../components/WritingSection.astro';
 ---
 
 <BaseLayout
-  title="Writing | Katherine Wong"
+  title="Selected Works | Katherine Wong"
   description="Selected writing and publications by Katherine Wong."
 >
-  <section class="writing" aria-labelledby="writing-heading">
-    <h1 id="writing-heading">Writing</h1>
+  <WritingSection current="selected">
     <p>Coming soon!</p>
-  </section>
+  </WritingSection>
 </BaseLayout>
-
-<style>
-  .writing {
-    display: grid;
-    gap: clamp(2.5rem, 8vw, 7rem);
-  }
-
-  p {
-    margin: 0;
-  }
-</style>

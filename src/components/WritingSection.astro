@@ -1,0 +1,17 @@
+---
+interface Props {
+  current: 'selected' | 'puzzle';
+}
+
+const { current } = Astro.props;
+---
+
+<section class="writing" aria-labelledby="writing-heading">
+  <h1 id="writing-heading">{current === 'selected' ? 'Selected Works' : 'Puzzle Hunt'}</h1>
+  <slot />
+</section>
+
+<style>
+  .writing { display: grid; gap: clamp(2.5rem, 8vw, 7rem); }
+  .writing :global(p) { margin: 0; }
+</style>

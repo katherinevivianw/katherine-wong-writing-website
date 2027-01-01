@@ -1,0 +1,46 @@
+---
+const { vertical = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+<writing-menu class:list={['writing-menu', { vertical }]}>
+  <button type="button" aria-expanded="false" class:list={[{ active: currentPath.startsWith('/writing/') }]}>Writing</button>
+  <div class="submenu" hidden>
+    <ul>
+      <li><a href="/writing/" aria-current={currentPath === '/writing/' ? 'page' : undefined}>Selected Works</a></li>
+      <li><a href="/writing/puzzle-hunt/" aria-current={currentPath === '/writing/puzzle-hunt/' ? 'page' : undefined}>PUZZLE HUNT</a></li>
+    </ul>
+  </div>
+</writing-menu>
+<script>
+  class WritingMenu extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const panel = this.querySelector<HTMLElement>('.submenu')!;
+      const setOpen = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+      };
+      this.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') setOpen(true); });
+      this.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse' && !this.contains(document.activeElement)) setOpen(false); });
+      button.addEventListener('click', () => setOpen(panel.hidden));
+      this.addEventListener('focusout', (event) => { if (!this.contains(event.relatedTarget as Node)) setOpen(false); });
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { button.focus(); setOpen(false); }
+        if (event.key === 'ArrowDown') { event.preventDefault(); setOpen(true); this.querySelector('a')?.focus(); }
+      });
+    }
+  }
+  if (!customElements.get('writing-menu')) customElements.define('writing-menu', WritingMenu);
+</script>
+<style>
+  .writing-menu { display: block; position: relative; width: fit-content; }
+  button { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--font-size-body); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; text-decoration-thickness: 0.08em; }
+  button:hover, button.active, button[aria-expanded='true'] { text-decoration-color: currentColor; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 0.3rem; }
+  .submenu { position: absolute; z-index: 10; top: 100%; left: -0.75rem; padding: 0.7rem 0.75rem 0.85rem; min-width: 10.5rem; background: var(--color-paper); }
+  .submenu[hidden] { display: none; }
+  ul { margin: 0; padding: 0 0 0 0.85rem; border-left: 1px solid #cbbeb2; list-style: none; display: grid; gap: 0.65rem; }
+  a { color: inherit; font-size: 1rem; white-space: nowrap; text-decoration: none; }
+  a:hover, a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; }
+  .vertical .submenu { position: static; padding: 0.85rem 0 0.1rem 0.25rem; }
+</style>

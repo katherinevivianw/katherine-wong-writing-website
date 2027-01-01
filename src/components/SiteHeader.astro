@@ -1,4 +1,5 @@
 ---
+import WritingMenu from './WritingMenu.astro';
 import { site } from '../config';
 import ExternalArrow from './ExternalArrow.astro';
 
@@ -6,7 +7,6 @@ const currentPath = Astro.url.pathname;
 
 const navigation = [
   { href: '/about/', label: 'About' },
-  { href: '/writing/', label: 'Writing' },
 ] as const;
 ---
 
@@ -26,6 +26,7 @@ const navigation = [
           </li>
         ))
       }
+      <li><WritingMenu /></li>
       <li>
         <a
           href={site.storyGraphUrl}
@@ -70,7 +71,7 @@ const navigation = [
     text-decoration: none;
   }
 
-  ul {
+  nav > ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -107,7 +108,7 @@ const navigation = [
       width: 100%;
     }
 
-    ul {
+    nav > ul {
       justify-content: flex-start;
       gap: 0.55rem 1rem;
     }

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const routes = ['/', '/about/', '/writing/', '/contact/'];
+const routes = ['/', '/about/', '/writing/', '/writing/puzzle-hunt/', '/contact/'];
 
 export const GET: APIRoute = ({ site }) => {
   const baseUrl = site ?? new URL('https://katherinevwong.com');
