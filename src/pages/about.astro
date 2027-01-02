@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import InspirationShelves from '../components/InspirationShelves.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import aboutPhoto from '../assets/about-photo.jpg';
+import secondPhoto from '../assets/about-photo-second.jpg';
 ---
 
 <BaseLayout
@@ -13,17 +14,23 @@ import aboutPhoto from '../assets/about-photo.jpg';
   <section class="about-introduction" aria-labelledby="about-heading">
     <div class="about-copy">
       <h1 id="about-heading">About</h1>
-      <p>
-        Katherine Wong is a writer born in Taipei and raised in California. She recently graduated from Stanford University with an M.S. in Computer Science, a B.S. in Symbolic Systems, and a minor in Creative Writing. At Stanford, she worked on fiction with a Wallace Stegner Fellow through the Levinthal Tutorial and a Jones Lecturer through the Honors in the Arts program. She is currently writing a novel.
-      </p>
+      <div class="biography">
+        <p>
+          Katherine Wong is a writer born in Taipei and raised in California. She recently graduated from Stanford University with an M.S. in Computer Science, a B.S. in Symbolic Systems, and a minor in Creative Writing.
+        </p>
+        <p>
+          At Stanford, she worked on fiction with a Wallace Stegner Fellow through the Levinthal Tutorial and a Jones Lecturer through the Honors in the Arts program. She is currently writing a novel.
+        </p>
+      </div>
     </div>
-    <Image
-      src={aboutPhoto}
-      alt="Katherine Wong seated on a staircase"
-      width={704}
-      format="webp"
-      quality={85}
-    />
+    <div class="photo-collage">
+      <figure class="photo photo-primary">
+        <Image src={aboutPhoto} alt="Katherine Wong seated on a staircase" width={704} format="webp" quality={85} />
+      </figure>
+      <figure class="photo photo-secondary">
+        <Image src={secondPhoto} alt="Katherine Wong outdoors at dusk with an illuminated city skyline behind her" width={560} format="webp" quality={85} />
+      </figure>
+    </div>
   </section>
   <InspirationShelves />
 </BaseLayout>
@@ -36,13 +43,13 @@ import aboutPhoto from '../assets/about-photo.jpg';
 
   .about-introduction {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
     align-items: center;
     min-height: 100svh;
     padding-block: 7rem 3rem;
     scroll-snap-align: start;
     scroll-snap-stop: always;
-    gap: clamp(2.5rem, 7vw, 6rem);
+    gap: clamp(2.5rem, 5vw, 4rem);
   }
 
   .about-copy {
@@ -51,20 +58,25 @@ import aboutPhoto from '../assets/about-photo.jpg';
     gap: clamp(2.5rem, 8vw, 7rem);
   }
 
-  p {
-    margin: 0;
-  }
+  p { margin: 0; text-indent: 0; }
+  .biography { display: grid; gap: 1em; }
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 0;
-    max-height: 65svh;
-    object-fit: contain;
-  }
+  .photo-collage { position: relative; width: min(100%, 28rem); height: min(67svh, 34rem); justify-self: center; }
+  .photo { position: absolute; margin: 0; padding: 0; background: transparent; transform-origin: 50% 0; animation: photo-arrive 1100ms ease-out both; box-shadow: 2px 5px 12px rgb(59 42 34 / 0.16); }
+  .photo-primary { width: 68%; top: 0; left: 1%; --photo-angle: -4deg; transform: rotate(var(--photo-angle)); }
+  .photo-secondary { width: 51%; bottom: 0; right: -1%; --photo-angle: 5deg; transform: rotate(var(--photo-angle)); z-index: 1; animation-delay: 180ms; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo::before { content: ''; position: absolute; z-index: 2; width: 4.5rem; height: 1.5rem; top: -0.65rem; left: calc(50% - 2.25rem); background: rgb(218 194 154 / 0.65); border-inline: 1px dashed rgb(255 255 255 / 0.65); transform: rotate(6deg); box-shadow: 0 1px 1px #3b2a220d; }
+  .photo-secondary::before { transform: rotate(-13deg); width: 3.8rem; }
 
+  @keyframes photo-arrive {
+    0% { transform: rotate(calc(var(--photo-angle) - 18deg)); }
+    55% { transform: rotate(calc(var(--photo-angle) + 5deg)); }
+    78% { transform: rotate(calc(var(--photo-angle) - 2deg)); }
+    100% { transform: rotate(var(--photo-angle)); }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .photo { animation: none; }
     :global(html:has(.about-main)) { scroll-behavior: auto; scroll-snap-type: y proximity; }
   }
   @media (max-width: 44rem), (max-height: 600px) {
@@ -85,10 +97,7 @@ import aboutPhoto from '../assets/about-photo.jpg';
       overflow-wrap: break-word;
     }
 
-    img {
-      width: min(calc(100vw - 3rem), 24rem);
-      max-width: 100%;
-      margin-top: 0;
-    }
+    .photo-collage { width: min(100%, 25rem); height: auto; aspect-ratio: 0.86; margin-block: 1rem; }
+
   }
 </style>

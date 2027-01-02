@@ -28,10 +28,12 @@ const shelves = [
 ---
 <section class="inspiration" aria-labelledby="inspiration-heading">
   <header>
-    <h2 id="inspiration-heading">
-      <span>on my shelves</span>
-      <span class="heading-second-line">(the works that inspire me)</span>
-    </h2>
+    <shelf-typewriter>
+      <h2 id="inspiration-heading" aria-label="on my shelves (the works that inspire me)">
+        <span aria-hidden="true">{Array.from('on my shelves').map((letter, index) => <span class="typed-letter" style={`--letter-delay: ${index * 65}ms`}>{letter}</span>)}</span>
+        <span class="heading-second-line" aria-hidden="true">{Array.from('(the works that inspire me)').map((letter, index) => <span class="typed-letter" style={`--letter-delay: ${1100 + index * 45}ms`}>{letter}</span>)}</span>
+      </h2>
+    </shelf-typewriter>
   </header>
   <div class="shelves">
     {shelves.map(({ title, type }) => (
@@ -79,11 +81,50 @@ const shelves = [
     ))}
   </div>
 </section>
+<script>
+  class ShelfTypewriter extends HTMLElement {
+    observer?: IntersectionObserver;
+    timers: number[] = [];
+    started = false;
+    connectedCallback() {
+      if (this.started || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.classList.add('typing-ready');
+      this.observer = new IntersectionObserver((entries) => {
+        if (this.started || !entries.some(entry => entry.isIntersecting)) return;
+        this.started = true;
+        this.observer?.disconnect();
+        const letters = this.querySelectorAll<HTMLElement>('.typed-letter');
+        letters.forEach((letter) => {
+          const delay = parseFloat(letter.style.getPropertyValue('--letter-delay')) || 0;
+          this.timers.push(window.setTimeout(() => {
+            letter.dataset.revealed = 'true';
+          }, delay));
+        });
+      }, { threshold: 0.9 });
+      this.observer.observe(this);
+    }
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.timers.forEach(timer => window.clearTimeout(timer));
+      this.timers = [];
+      // A page transition must never leave a partially hidden heading behind.
+      if (this.started) this.classList.remove('typing-ready');
+    }
+  }
+  if (!customElements.get('shelf-typewriter')) customElements.define('shelf-typewriter', ShelfTypewriter);
+</script>
 <style>
   .inspiration { height: 100svh; min-height: 600px; padding-top: clamp(1.5rem, 4vh, 3rem); padding-bottom: 8rem; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; }
   header { margin-bottom: 1rem; flex: none; }
   h2 { margin: 0; font-family: var(--font-body); font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 400; line-height: 1.4; letter-spacing: 0.08em; }
-  h2 span { display: block; }
+  shelf-typewriter { display: block; }
+  h2 > span { display: block; }
+  .typed-letter { white-space: pre; }
+  .typing-ready .typed-letter { opacity: 0; }
+  .typing-ready .typed-letter[data-revealed='true'] { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .typing-ready .typed-letter { opacity: 1; animation: none; }
+  }
   .heading-second-line { margin-top: 0.65rem; margin-left: clamp(3rem, 19vw, 16rem); font-size: 0.8em; letter-spacing: 0.06em; }
   .shelves { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); row-gap: 0.5rem; flex: 1; min-height: 0; }
   .shelf { grid-column: 1 / 8; min-width: 0; display: flex; flex-direction: column; }
