@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
+import InspirationShelves from '../components/InspirationShelves.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import aboutPhoto from '../assets/about-photo.jpg';
 ---
 
 <BaseLayout
+  mainClass="about-main"
   title="About | Katherine Wong"
   description="Katherine Wong is a writer from California and Taiwan and a graduate of Stanford University's Symbolic Systems and Creative Writing programs."
 >
@@ -12,10 +14,7 @@ import aboutPhoto from '../assets/about-photo.jpg';
     <div class="about-copy">
       <h1 id="about-heading">About</h1>
       <p>
-        Katherine Wong is a writer from California and Taiwan. She studied
-        Symbolic Systems and Creative Writing at Stanford University, where she
-        worked on fiction with a Wallace Stegner Fellow through Stanford's
-        Levinthal Tutorial program. She is currently writing a novel.
+        Katherine Wong is a writer born in Taipei and raised in California. She recently graduated from Stanford University with an M.S. in Computer Science, a B.S. in Symbolic Systems, and a minor in Creative Writing. At Stanford, she worked on fiction with a Wallace Stegner Fellow through the Levinthal Tutorial and a Jones Lecturer through the Honors in the Arts program. She is currently writing a novel.
       </p>
     </div>
     <Image
@@ -26,13 +25,23 @@ import aboutPhoto from '../assets/about-photo.jpg';
       quality={85}
     />
   </section>
+  <InspirationShelves />
 </BaseLayout>
 
 <style>
+  :global(html:has(.about-main)) { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  :global(main.about-main) { padding-block: 0; }
+  :global(body:has(.about-main) > .site-header) { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
+  :global(body:has(.about-main) > .social-footer) { scroll-snap-align: end; }
+
   .about-introduction {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
-    align-items: start;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: 7rem 3rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     gap: clamp(2.5rem, 7vw, 6rem);
   }
 
@@ -50,9 +59,17 @@ import aboutPhoto from '../assets/about-photo.jpg';
     display: block;
     width: 100%;
     height: auto;
-    margin-top: calc(-1 * clamp(3rem, 6vw, 5rem));
+    margin-top: 0;
+    max-height: 65svh;
+    object-fit: contain;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:has(.about-main)) { scroll-behavior: auto; scroll-snap-type: y proximity; }
+  }
+  @media (max-width: 44rem), (max-height: 600px) {
+    :global(html:has(.about-main)) { scroll-snap-type: y proximity; }
+  }
   @media (max-width: 44rem) {
     .about-introduction {
       grid-template-columns: minmax(0, 1fr);

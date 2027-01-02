@@ -1,0 +1,151 @@
+---
+const books = [
+  { title: 'Exhalation: Stories', author: 'Ted Chiang', cover: 'exhalation' },
+  { title: 'Dept. of Speculation', author: 'Jenny Offill', cover: 'dept-of-speculation' },
+  { title: 'Taiwan Travelogue', author: 'Yang Shuang-zi', cover: 'taiwan-travelogue' },
+  { title: 'Audition', author: 'Katie Kitamura', cover: 'audition' },
+  { title: 'Klara and the Sun', author: 'Kazuo Ishiguro', cover: 'klara-and-the-sun' },
+];
+const shows = [
+  { title: 'The Body', year: 2026, cover: 'the-body' },
+  { title: 'Arcane', year: 2021, cover: 'arcane' },
+  { title: 'Star Wars: The Clone Wars', year: 2008, cover: 'clone-wars' },
+  { title: 'Haikyuu!!', year: 2014, cover: 'haikyuu' },
+  { title: 'Severance', year: 2022, cover: 'severance' },
+];
+const songs = [
+  { title: 'Force of Nature', cover: 'force-of-nature', artist: 'Lizzy McAlpine', color: '#9ab9bd' },
+  { title: 'for lovers who hesitate', cover: 'for-lovers-who-hesitate', artist: 'JANNABI', color: '#c3a6c2' },
+  { title: 'stupid song', cover: 'stupid-song', artist: 'Olivia Rodrigo', color: '#a8bb9b' },
+  { title: 'Hampstead', cover: 'hampstead', artist: 'Ariana Grande', color: '#c7a19a' },
+  { title: 'All I Did Was Dream of You', cover: 'all-i-did-was-dream-of-you', artist: 'beabadoobee ft. The Marías', color: '#9caac8' },
+];
+const shelves = [
+  { title: 'Books', type: 'books' },
+  { title: 'Music', type: 'music' },
+  { title: 'Film & television', type: 'films' },
+];
+---
+<section class="inspiration" aria-labelledby="inspiration-heading">
+  <header>
+    <h2 id="inspiration-heading">
+      <span>on my shelves</span>
+      <span class="heading-second-line">(the works that inspire me)</span>
+    </h2>
+  </header>
+  <div class="shelves">
+    {shelves.map(({ title, type }) => (
+      <section class:list={['shelf', type]} aria-label={title}>
+        <div class="display-space">
+          {type === 'books' && <div class="book-row">
+            {books.map((book, index) => <div class="book-item">
+              <button class="book bound-book" type="button" aria-describedby={`book-note-${index}`}>
+                <img src={`/images/books/${book.cover}.jpg`} alt={`${book.title} by ${book.author}`} loading="lazy" />
+              </button>
+              <p class="book-note" id={`book-note-${index}`}><em>{book.title}</em> by {book.author}</p>
+            </div>)}
+          </div>}
+          {type === 'music' && <div class="book-row cd-row">
+            {songs.map((song, index) => <div class="book-item">
+              <button class="book cd-case" style={`--case-color: ${song.color}`} type="button" aria-label={`${song.title} by ${song.artist}`} aria-describedby={`cd-note-${index}`}>
+                <img class="cd-artwork" src={`/images/music/${song.cover}.jpg`} alt="" loading="lazy" />
+                <span class="song-label">{song.title}<small>{song.artist}</small></span>
+              </button>
+              <p class="book-note" id={`cd-note-${index}`}>“{song.title}” by {song.artist}</p>
+            </div>)}
+          </div>}
+          {type === 'films' && <div class="book-row dvd-row">
+            {shows.map((show, index) => <div class="book-item">
+              <button class="book dvd-case" type="button" aria-label={show.title} aria-describedby={`tv-note-${index}`}>
+                <span class="dvd-top" aria-hidden="true">DVD VIDEO</span>
+                {show.cover ? <img src={`/images/tv/${show.cover}.jpg`} alt={show.title} loading="lazy" /> : <span class="pending-cover">{show.title}</span>}
+              </button>
+              <p class="book-note" id={`tv-note-${index}`}><em>{show.title}</em> ({show.year})</p>
+            </div>)}
+          </div>}
+        </div>
+        <svg class="shelf-drawing" viewBox="0 0 600 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M17 22 L568 19 L587 32 L5 36 Z" fill="#ead9c4" />
+          <path d="M5 36 L587 32 L586 47 L6 51 Z" fill="#d7b995" />
+          <path d="M77 50 L77 88 L92 88 L110 50 M489 48 L508 85 L523 85 L523 48" fill="#e5cdb0" />
+          <g stroke="#80654c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 22 Q270 23 568 19 L587 32 L586 47 Q300 49 6 51 L5 36 Z" />
+            <path d="M5 36 Q303 34 587 32 M77 51 L77 88 L92 88 L110 50 M489 49 L508 85 L523 85 L523 48" />
+            <path d="M82 54 L83 80 L99 53 M500 51 L516 78 L516 51" opacity=".55" />
+            <path d="M35 42 Q120 39 204 42 M249 41 Q341 39 412 41 M460 39 L557 39" opacity=".3" />
+          </g>
+        </svg>
+      </section>
+    ))}
+  </div>
+</section>
+<style>
+  .inspiration { height: 100svh; min-height: 600px; padding-top: clamp(1.5rem, 4vh, 3rem); padding-bottom: 8rem; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; }
+  header { margin-bottom: 1rem; flex: none; }
+  h2 { margin: 0; font-family: var(--font-body); font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 400; line-height: 1.4; letter-spacing: 0.08em; }
+  h2 span { display: block; }
+  .heading-second-line { margin-top: 0.65rem; margin-left: clamp(3rem, 19vw, 16rem); font-size: 0.8em; letter-spacing: 0.06em; }
+  .shelves { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); row-gap: 0.5rem; flex: 1; min-height: 0; }
+  .shelf { grid-column: 1 / 8; min-width: 0; display: flex; flex-direction: column; }
+  .shelf.music { grid-column: 6 / 13; }
+  .shelf.films { grid-column: 1 / 8; }
+  .display-space { flex: 1; min-height: 1rem; display: flex; align-items: end; position: relative; }
+  .book-row { display: flex; align-items: end; justify-content: space-between; gap: 0.65rem; width: 100%; padding-inline: 5%; margin-bottom: calc(-1 * clamp(0.65rem, 1.55vh, 0.95rem)); z-index: 1; }
+  .book-item { position: relative; flex: 1; min-width: 0; }
+  .book { display: block; width: 100%; height: clamp(6rem, 15vh, 8rem); padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform 200ms ease; transform-origin: bottom center; transform: perspective(600px) rotateZ(var(--lean, 0deg)) rotateY(var(--turn, 0deg)) scale(var(--size, 1)); }
+  .book img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(2px 2px 1px rgb(59 42 34 / 0.25)); }
+  .book-item:hover .book, .book:focus { transform: perspective(600px) translateY(-7px) rotateZ(0deg) rotateY(0deg) scale(var(--size, 1)); }
+  .book-item { --lean: -3deg; --turn: -9deg; --size: 0.97; }
+  .book-item:nth-child(2) { --lean: 2deg; --turn: -5deg; --size: 0.91; }
+  .book-item:nth-child(3) { --lean: -1deg; --turn: -12deg; --size: 1; }
+  .book-item:nth-child(4) { --lean: -5deg; --turn: -7deg; --size: 0.94; }
+  .book-item:nth-child(5) { --lean: 3deg; --turn: -10deg; --size: 0.98; }
+  .book-item::before { content: ''; position: absolute; pointer-events: none; bottom: -3px; left: 17%; right: 8%; height: 7px; border-radius: 50%; background: radial-gradient(ellipse, #49321d44, transparent 72%); filter: blur(1px); }
+  .bound-book { position: relative; width: auto; max-width: calc(100% - 8px); aspect-ratio: 0.67; margin-inline: auto; border-radius: 3px 1px 1px 3px; box-shadow: -3px 1px 0 #43382e, 2px 3px 3px #3b2a2226; }
+  .bound-book img { position: relative; z-index: 1; object-fit: fill; border-radius: 3px 1px 1px 3px; filter: none; }
+  .bound-book::before { content: ''; position: absolute; top: 3px; bottom: 1px; right: -6px; width: 7px; transform: skewY(-13deg); transform-origin: left bottom; background: repeating-linear-gradient(to right, #e9e0cb 0 1px, #c4b99f 1px 2px, #f7f0df 2px 3px); border: 1px solid #9d8e72; border-radius: 0 2px 2px 0; }
+  .bound-book::after { content: ''; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, #15100c66, #ffffff33 4%, #00000033 8%, transparent 12% 94%, #ffffff22); box-shadow: inset 0 -2px 0 #30241d44; }
+  .cd-row .book-item { --size: 0.94; --turn: -13deg; }
+  .cd-row .book-item:nth-child(even) { --turn: 9deg; --lean: 8deg; --size: 0.98; }
+  .cd-row .book-item::before { left: 25%; right: 18%; height: 5px; }
+  .dvd-row .book-item:nth-child(2) { --lean: -4deg; --size: 0.98; }
+  .dvd-row .book-item:nth-child(4) { --lean: 3deg; --size: 0.96; }
+  .book:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 5px; }
+  .book-note { position: absolute; z-index: 5; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%) rotate(-4deg); margin: 0; width: 12rem; min-height: 7rem; padding: 1.7rem 0.8rem 1rem 1.3rem; background: repeating-linear-gradient(to bottom, transparent 0 23px, rgb(135 159 175 / 0.25) 23px 24px), #fff8df; background-position: 0 11px; border-radius: 1px 2px 12px 2px; box-shadow: 2px 6px 9px rgb(59 42 34 / 0.16); font-family: var(--font-body); font-size: 1.1rem; line-height: 24px; visibility: hidden; }
+  .book-note em { font-style: italic; font-synthesis: style; }
+  .book-note::before { content: ''; position: absolute; width: 3.4rem; height: 1.25rem; top: -0.55rem; left: calc(50% - 1.7rem); transform: rotate(7deg); background: rgb(219 192 153 / 0.6); border-left: 1px dashed rgb(255 255 255 / 0.6); border-right: 1px dashed rgb(255 255 255 / 0.6); }
+  .book-note::after { content: ''; position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background: linear-gradient(135deg, #e4d6ac 49%, var(--color-paper) 51%); }
+  .book-item:hover, .book-item:focus-within { z-index: 6; }
+  .book-item:hover .book-note, .book-item:focus-within .book-note { visibility: visible; }
+  .shelf:has(.book-item:hover), .shelf:has(.book-item:focus-within) { z-index: 10; }
+
+  .dvd-case { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; border: 2px solid #4e4f50; border-left: 9px solid #292a2c; padding: 0.55rem 3px 4px; border-radius: 5px 7px 7px 5px; background: linear-gradient(90deg,#17181a,#525355 8%,#242527 18%,#303133); box-shadow: 3px 2px 0 #17181a, 4px 4px 3px #3b2a2233, inset -2px 0 2px #ffffff55; }
+  .dvd-top { position: absolute; top: 1px; left: 0; right: 0; color: #e5e5e5; font: 5px/7px Arial, sans-serif; letter-spacing: 1px; text-align: center; }
+  .dvd-case::after { content: ''; position: absolute; top: 12%; bottom: 5%; right: 4px; width: 3px; background: #ffffff33; border-radius: 3px; }
+  .dvd-case img { width: auto; max-width: 100%; object-fit: contain; filter: none; border-radius: 1px; }
+  .pending-cover { width: 4.5rem; height: 100%; display: grid; align-items: center; background: #d6d3c9; color: #3b2a22; font-family: var(--font-body); font-size: 1rem; padding: 0.4rem; }
+  .cd-row { justify-content: center; gap: clamp(0.4rem, 1.2vw, 1rem); }
+  .cd-row .book-item { flex: 1; max-width: 6.5rem; }
+  .cd-case { position: relative; height: auto; aspect-ratio: 1; border: 0; border-radius: 50%; padding: 3px; background: conic-gradient(from 25deg, #c6ced1, #f7f7ee 12%, #adbdc4 24%, #d4c6da 38%, #f6f4db 50%, #a8c9c5 65%, #e9e4ef 80%, #a6b4c2 92%, #c6ced1); filter: drop-shadow(2px 3px 2px #3b2a2238); -webkit-mask-image: radial-gradient(circle, transparent 0 7%, #000 8%); mask-image: radial-gradient(circle, transparent 0 7%, #000 8%); }
+  .cd-case .cd-artwork { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: center; filter: none; border-radius: 50%; border: 1px solid #ffffff99; }
+  .cd-case::before { content: ''; position: absolute; z-index: 2; width: 24%; height: 24%; top: 38%; left: 38%; border-radius: 50%; background: radial-gradient(circle, transparent 0 40%, #c8d0d2 42% 55%, #f0f0e7 57% 70%, #c1c9cb99 72%); border: 1px solid #dfe4e4cc; box-shadow: 0 0 0 1px #6d777f55; }
+  .cd-case::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; pointer-events: none; background: conic-gradient(from 15deg, transparent 0 12%, #ffffff33 17%, transparent 24% 53%, #cee9e933 61%, transparent 72%); border: 1px solid #ffffff66; }
+  .song-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+  .shelf-drawing { display: block; width: 100%; height: clamp(2rem, 5vh, 3rem); flex: none; overflow: visible; filter: drop-shadow(0 6px 3px rgb(59 42 34 / 0.04)); }
+  @media (max-width: 44rem) {
+    .inspiration { min-height: 850px; }
+    .heading-second-line { margin-left: clamp(2rem, 12vw, 5rem); font-size: 0.72em; }
+    .book-row { gap: 0.4rem; padding-inline: 2%; }
+    .book { height: 8rem; }
+    .cd-case { height: auto; }
+    .dvd-case { height: 6.5rem; border-width: 3px; }
+    .book-item:first-child .book-note { left: 0; transform: rotate(-3deg); }
+    .book-item:last-child .book-note { left: auto; right: 0; transform: rotate(3deg); }
+    .shelves { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 1rem; }
+    .shelf, .shelf.films { grid-column: 1 / 10; }
+    .shelf.music { grid-column: 2 / 11; }
+    header { margin-bottom: 1rem; }
+    .display-space { min-height: 1rem; }
+  }
+</style>
